@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Task Board{% endblock %}
+
+{% block content %}
+<div class="board">
+
+  <!-- TO DO -->
+  <div class="column todo">
+    <h2>To Do</h2>
+
+    {% for task in tasks_todo %}
+      <a href="{{ url_for('task', task_id=task.id) }}" style="text-decoration: none;">
+        <div class="task">
+          {{ task.title }}
+        </div>
+      </a>
+    {% else %}
+      <p>No tasks</p>
+    {% endfor %}
+
+    <!-- New Task Button -->
+    <div style="margin-top: 12px; text-align: center;">
+      <a href="{{ url_for('task') }}">
+        <button type="button">New Task +</button>
+      </a>
+    </div>
+  </div>
+
+  <!-- DOING -->
+  <div class="column doing">
+    <h2>Doing</h2>
+    {% for task in tasks_doing %}
+      <a href="{{ url_for('task', task_id=task.id) }}" style="text-decoration: none;">
+        <div class="task">
+          {{ task.title }}
+        </div>
+      </a>
+    {% else %}
+      <p>No tasks</p>
+    {% endfor %}
+  </div>
+
+  <!-- DONE -->
+  <div class="column done">
+    <h2>Done</h2>
+    {% for task in tasks_done %}
+      <a href="{{ url_for('task', task_id=task.id) }}" style="text-decoration: none;">
+        <div class="task">
+          {{ task.title }}
+        </div>
+      </a>
+    {% else %}
+      <p>No tasks</p>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}
